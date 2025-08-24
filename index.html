@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>Troll Test</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      margin-top: 100px;
+      background-color: #f0f0f0;
+    }
+    h1 {
+      font-size: 32px;
+      color: red;
+    }
+    #buttons {
+      margin-top: 50px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #yesBtn {
+      background-color: green;
+      color: white;
+      border: none;
+    }
+    #noBtn {
+      background-color: gray;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sən gaysan 😏</h1>
+  <div id="buttons">
+    <button id="yesBtn">Hə</button>
+    <button id="noBtn">Yox</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("click", () => {
+      let size = 18;
+      const grow = setInterval(() => {
+        size += 10;
+        yesBtn.style.fontSize = size + "px";
+        yesBtn.style.padding = (size / 2) + "px " + size + "px";
+        if (size >= window.innerWidth / 2) {
+          clearInterval(grow);
+          yesBtn.innerText = "Bas artıq 😅";
+        }
+      }, 200);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      alert("Trolləndin! 😂");
+      document.body.innerHTML = "<h1 style='color:blue;'>Sən bu oyunu uduzdun 😎</h1>";
+    });
+  </script>
+</body>
+</html>
